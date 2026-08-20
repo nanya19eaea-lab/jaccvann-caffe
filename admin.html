@@ -1,0 +1,1414 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Admin — JECCGURLVAN CAFFE</title>
+
+<style>
+:root{
+  --blue:#1683ff;
+  --blue2:#55b7ff;
+  --blue3:#006eff;
+  --bg:#03070d;
+  --bg2:#07111d;
+  --card:rgba(10,18,29,.94);
+  --card2:#0b1522;
+  --line:rgba(22,131,255,.22);
+  --line2:rgba(85,183,255,.35);
+  --text:#fff;
+  --muted:#8c9aaa;
+  --danger:#ff4d67;
+  --danger2:#ff7185;
+  --success:#20d88b;
+  --shadow:0 20px 70px rgba(0,0,0,.45);
+}
+
+*{
+  box-sizing:border-box;
+}
+
+html{
+  scroll-behavior:smooth;
+}
+
+body{
+  margin:0;
+  min-height:100vh;
+  background:
+    radial-gradient(circle at 15% 0%,rgba(0,110,255,.16),transparent 30%),
+    radial-gradient(circle at 85% 10%,rgba(22,131,255,.10),transparent 28%),
+    linear-gradient(135deg,#02050a,#050b13 45%,#02060b);
+  color:var(--text);
+  font-family:Arial,Helvetica,sans-serif;
+}
+
+body:before{
+  content:"";
+  position:fixed;
+  inset:0;
+  pointer-events:none;
+  background:
+    linear-gradient(rgba(255,255,255,.012) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(255,255,255,.012) 1px,transparent 1px);
+  background-size:42px 42px;
+  mask-image:linear-gradient(to bottom,black,transparent);
+}
+
+button,
+input,
+select{
+  font:inherit;
+}
+
+.wrap{
+  width:min(1220px,94%);
+  margin:auto;
+}
+
+.hidden{
+  display:none!important;
+}
+
+/* =========================
+   LOGIN
+========================= */
+
+.login{
+  min-height:100vh;
+  display:grid;
+  place-items:center;
+  padding:20px;
+}
+
+.login-card{
+  width:min(430px,94%);
+  position:relative;
+  overflow:hidden;
+  background:
+    linear-gradient(145deg,rgba(13,25,40,.98),rgba(4,9,16,.98));
+  border:1px solid var(--line2);
+  padding:34px;
+  border-radius:24px;
+  box-shadow:
+    0 0 0 1px rgba(22,131,255,.04),
+    0 25px 90px rgba(0,0,0,.65),
+    0 0 70px rgba(0,110,255,.08);
+}
+
+.login-card:before{
+  content:"";
+  position:absolute;
+  top:0;
+  left:8%;
+  right:8%;
+  height:2px;
+  background:linear-gradient(90deg,transparent,var(--blue2),transparent);
+  box-shadow:0 0 25px var(--blue);
+}
+
+.login-card:after{
+  content:"";
+  position:absolute;
+  width:180px;
+  height:180px;
+  right:-90px;
+  top:-90px;
+  background:rgba(0,110,255,.13);
+  border-radius:50%;
+  filter:blur(5px);
+}
+
+.brand{
+  font-size:25px;
+  font-weight:900;
+  letter-spacing:.5px;
+}
+
+.brand span{
+  color:var(--blue2);
+  text-shadow:
+    0 0 10px rgba(85,183,255,.55),
+    0 0 25px rgba(22,131,255,.25);
+}
+
+.login-card h1{
+  margin:28px 0 7px;
+  font-size:30px;
+}
+
+.muted{
+  color:var(--muted);
+}
+
+.field{
+  margin:16px 0;
+}
+
+.field label{
+  display:block;
+  margin-bottom:8px;
+  color:#cbd6e2;
+  font-size:13px;
+  font-weight:700;
+}
+
+.field input,
+.field select{
+  width:100%;
+  padding:14px;
+  border-radius:11px;
+  border:1px solid #243447;
+  background:#07101a;
+  color:#fff;
+  outline:none;
+  transition:.2s;
+}
+
+.field input:focus,
+.field select:focus{
+  border-color:var(--blue);
+  box-shadow:0 0 0 3px rgba(22,131,255,.10);
+}
+
+.btn{
+  border:0;
+  border-radius:10px;
+  padding:11px 16px;
+  font-weight:800;
+  cursor:pointer;
+  transition:.2s ease;
+}
+
+.btn:hover{
+  transform:translateY(-1px);
+}
+
+.gold{
+  background:linear-gradient(135deg,#55b7ff,#1683ff 55%,#005edb);
+  color:#fff;
+  box-shadow:
+    0 7px 25px rgba(0,110,255,.25),
+    inset 0 1px rgba(255,255,255,.25);
+}
+
+.dark{
+  background:#0c1622;
+  color:#dce9f6;
+  border:1px solid #26384c;
+}
+
+.dark:hover{
+  border-color:var(--blue);
+  box-shadow:0 0 18px rgba(22,131,255,.12);
+}
+
+.danger{
+  background:rgba(100,16,29,.35);
+  color:#ff8c9d;
+  border:1px solid rgba(255,77,103,.3);
+}
+
+.danger:hover{
+  background:rgba(150,20,40,.5);
+  border-color:var(--danger);
+}
+
+.full{
+  width:100%;
+}
+
+.error{
+  color:#ff8798;
+  margin-top:12px;
+  min-height:18px;
+  font-size:13px;
+}
+
+/* =========================
+   TOP BAR
+========================= */
+
+.top{
+  padding:23px 0;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:15px;
+  border-bottom:1px solid var(--line);
+  position:sticky;
+  top:0;
+  z-index:20;
+  background:rgba(3,7,13,.86);
+  backdrop-filter:blur(18px);
+}
+
+.top:after{
+  content:"";
+  position:absolute;
+  bottom:-1px;
+  left:0;
+  width:100%;
+  height:1px;
+  background:linear-gradient(90deg,transparent,var(--blue),transparent);
+  opacity:.65;
+}
+
+.top .muted{
+  margin-top:4px;
+  font-size:13px;
+}
+
+/* =========================
+   STATS
+========================= */
+
+.stats{
+  display:grid;
+  grid-template-columns:repeat(7,1fr);
+  gap:12px;
+  margin:24px 0;
+}
+
+.stat{
+  position:relative;
+  overflow:hidden;
+  background:
+    linear-gradient(145deg,rgba(12,25,40,.95),rgba(7,13,21,.95));
+  border:1px solid #172a3d;
+  border-radius:14px;
+  padding:16px;
+  box-shadow:0 10px 35px rgba(0,0,0,.2);
+  transition:.2s;
+}
+
+.stat:hover{
+  transform:translateY(-2px);
+  border-color:rgba(22,131,255,.4);
+  box-shadow:0 12px 35px rgba(0,80,180,.12);
+}
+
+.stat:before{
+  content:"";
+  position:absolute;
+  top:0;
+  left:0;
+  width:45px;
+  height:2px;
+  background:var(--blue);
+  box-shadow:0 0 12px var(--blue);
+}
+
+.stat small{
+  color:#8c9aaa;
+  font-weight:700;
+}
+
+.stat b{
+  display:block;
+  font-size:26px;
+  margin-top:8px;
+  color:#fff;
+}
+
+/* =========================
+   TOOLBAR
+========================= */
+
+.toolbar{
+  display:flex;
+  gap:10px;
+  align-items:center;
+  margin:20px 0;
+  flex-wrap:wrap;
+}
+
+.toolbar select{
+  background:#09131f;
+  color:#fff;
+  border:1px solid #26384c;
+  padding:11px 13px;
+  border-radius:10px;
+  outline:none;
+}
+
+.toolbar select:focus{
+  border-color:var(--blue);
+}
+
+/* =========================
+   ORDERS
+========================= */
+
+.orders{
+  display:grid;
+  gap:14px;
+  padding-bottom:40px;
+}
+
+.order{
+  position:relative;
+  overflow:hidden;
+  background:
+    linear-gradient(145deg,rgba(11,21,34,.97),rgba(5,11,18,.97));
+  border:1px solid #172a3d;
+  border-radius:17px;
+  padding:19px;
+  box-shadow:0 12px 45px rgba(0,0,0,.28);
+  transition:.2s;
+}
+
+.order:hover{
+  border-color:rgba(22,131,255,.35);
+  box-shadow:
+    0 15px 55px rgba(0,0,0,.35),
+    0 0 30px rgba(0,110,255,.05);
+}
+
+.order:before{
+  content:"";
+  position:absolute;
+  left:0;
+  top:0;
+  bottom:0;
+  width:2px;
+  background:linear-gradient(var(--blue2),var(--blue3),transparent);
+  box-shadow:0 0 14px rgba(22,131,255,.5);
+}
+
+.order-head{
+  display:flex;
+  justify-content:space-between;
+  gap:15px;
+  align-items:flex-start;
+}
+
+.order-id{
+  color:var(--blue2);
+  font-weight:900;
+  letter-spacing:.4px;
+}
+
+.customer{
+  font-size:19px;
+  font-weight:900;
+  margin:5px 0;
+}
+
+.meta{
+  color:#8998a8;
+  font-size:13px;
+  line-height:1.8;
+}
+
+.items{
+  margin:15px 0;
+  padding:13px;
+  background:#050a11;
+  border:1px solid #152231;
+  border-radius:11px;
+}
+
+.item{
+  display:flex;
+  justify-content:space-between;
+  gap:15px;
+  padding:8px 0;
+  border-bottom:1px solid #14202c;
+}
+
+.item:last-child{
+  border-bottom:0;
+}
+
+.item span:last-child{
+  color:#b9dfff;
+  font-weight:700;
+}
+
+.total{
+  display:flex;
+  justify-content:space-between;
+  font-size:19px;
+  font-weight:900;
+  padding-top:3px;
+}
+
+.total span:last-child{
+  color:var(--blue2);
+  text-shadow:0 0 12px rgba(85,183,255,.25);
+}
+
+.status{
+  display:flex;
+  gap:8px;
+  align-items:center;
+}
+
+.status select{
+  background:#09131f;
+  color:#fff;
+  border:1px solid #2a3d51;
+  padding:8px 10px;
+  border-radius:9px;
+  outline:none;
+}
+
+.status select:focus{
+  border-color:var(--blue);
+}
+
+/* =========================
+   ORDER ACTIONS
+========================= */
+
+.order-actions{
+  display:flex;
+  justify-content:flex-end;
+  gap:8px;
+  margin-top:15px;
+  padding-top:14px;
+  border-top:1px solid #14202c;
+}
+
+.delete-order{
+  background:rgba(115,18,33,.28);
+  color:#ff8798;
+  border:1px solid rgba(255,77,103,.28);
+  padding:9px 13px;
+  border-radius:9px;
+  font-weight:800;
+  cursor:pointer;
+  transition:.2s;
+}
+
+.delete-order:hover{
+  background:rgba(190,25,50,.4);
+  color:#fff;
+  border-color:var(--danger);
+  box-shadow:0 0 18px rgba(255,77,103,.13);
+}
+
+.note{
+  margin-top:10px;
+  color:#c7d2dd;
+  background:#0a1420;
+  border:1px solid #172a3d;
+  padding:10px;
+  border-radius:9px;
+}
+
+/* =========================
+   EMPTY / TOAST
+========================= */
+
+.empty{
+  text-align:center;
+  color:#6f7e8e;
+  padding:55px 20px;
+  background:rgba(7,14,23,.65);
+  border:1px dashed #1c3044;
+  border-radius:15px;
+}
+
+.toast{
+  position:fixed;
+  right:20px;
+  bottom:20px;
+  z-index:100;
+  background:#091522;
+  border:1px solid rgba(22,131,255,.4);
+  box-shadow:0 10px 40px rgba(0,0,0,.5);
+  padding:13px 17px;
+  border-radius:10px;
+  display:none;
+  color:#e9f5ff;
+}
+
+@media(max-width:1000px){
+  .stats{
+    grid-template-columns:repeat(4,1fr);
+  }
+}
+
+@media(max-width:700px){
+  .stats{
+    grid-template-columns:repeat(2,1fr);
+  }
+
+  .top{
+    position:relative;
+  }
+
+  .top .btn{
+    padding:9px 11px;
+  }
+}
+
+@media(max-width:600px){
+  .order-head{
+    flex-direction:column;
+  }
+
+  .status{
+    width:100%;
+  }
+
+  .status select{
+    width:100%;
+  }
+
+  .order-actions{
+    justify-content:stretch;
+  }
+
+  .delete-order{
+    width:100%;
+  }
+
+  .top{
+    align-items:flex-start;
+    flex-direction:column;
+  }
+}
+
+/* ===== PREMIUM ORDER UI ===== */
+.order{
+  background:
+    radial-gradient(circle at 100% 0%,rgba(22,131,255,.10),transparent 28%),
+    linear-gradient(145deg,rgba(12,23,38,.98),rgba(4,9,16,.98));
+  border:1px solid rgba(85,183,255,.16);
+  border-radius:22px;
+  padding:22px;
+  box-shadow:0 18px 55px rgba(0,0,0,.34), inset 0 1px rgba(255,255,255,.035);
+}
+.order:hover{
+  transform:translateY(-2px);
+  border-color:rgba(85,183,255,.38);
+  box-shadow:0 22px 65px rgba(0,0,0,.42),0 0 35px rgba(0,110,255,.08);
+}
+.order-id{
+  display:inline-flex;
+  align-items:center;
+  gap:7px;
+  padding:6px 10px;
+  border-radius:999px;
+  background:rgba(22,131,255,.09);
+  border:1px solid rgba(85,183,255,.18);
+  font-size:12px;
+}
+.customer{
+  font-size:21px;
+  letter-spacing:-.2px;
+}
+.meta{
+  color:#9caec0;
+}
+.items{
+  margin:18px 0;
+  padding:5px 14px;
+  background:rgba(2,7,13,.55);
+  border:1px solid rgba(85,183,255,.10);
+  border-radius:15px;
+}
+.item{
+  padding:12px 0;
+}
+.item span:first-child{
+  color:#e8f4ff;
+}
+.total{
+  margin-top:5px;
+  padding:15px 0 2px;
+  border-top:1px solid rgba(85,183,255,.10);
+}
+.note{
+  background:rgba(22,131,255,.055);
+  border:1px solid rgba(85,183,255,.12);
+  border-radius:13px;
+  padding:12px 14px;
+}
+.status select{
+  min-width:145px;
+  background:linear-gradient(145deg,#0c1a2a,#08111c);
+  border-color:rgba(85,183,255,.20);
+  font-weight:800;
+}
+.order-actions{
+  justify-content:space-between;
+  align-items:center;
+  gap:10px;
+}
+.order-actions:before{
+  content:"Kelola pesanan";
+  color:#71859a;
+  font-size:12px;
+  font-weight:700;
+}
+.delete-order{
+  min-width:150px;
+  border-radius:11px;
+  padding:10px 15px;
+  background:linear-gradient(135deg,rgba(255,77,103,.14),rgba(100,16,29,.38));
+  color:#ff9aaa;
+  border:1px solid rgba(255,77,103,.30);
+}
+.delete-order:hover{
+  transform:translateY(-1px);
+  background:linear-gradient(135deg,#ff526d,#b51f39);
+  color:#fff;
+  box-shadow:0 8px 25px rgba(255,77,103,.20);
+}
+.toast{
+  border-radius:14px;
+  backdrop-filter:blur(14px);
+  background:rgba(7,18,30,.94);
+  border-color:rgba(85,183,255,.30);
+  padding:14px 18px;
+}
+
+
+/* ===== PREMIUM ORDER SUMMARY ===== */
+.order-main{min-width:0}
+.meta{display:flex;flex-wrap:wrap;gap:5px 14px;line-height:1.55}
+.meta span{display:inline-flex;align-items:center}
+.status{flex-wrap:wrap;justify-content:flex-end}
+.status-label{display:inline-flex;align-items:center;padding:8px 11px;border-radius:999px;font-size:11px;font-weight:900;letter-spacing:.5px;border:1px solid rgba(255,255,255,.1);background:#111b27}
+.status-label.pending{color:#ffd166;background:rgba(255,209,102,.08)}
+.status-label.confirmed{color:#61b7ff;background:rgba(97,183,255,.08)}
+.status-label.preparing{color:#b993ff;background:rgba(185,147,255,.08)}
+.status-label.ready{color:#50e3a4;background:rgba(80,227,164,.08)}
+.status-label.completed{color:#20d88b;background:rgba(32,216,139,.08)}
+.status-label.cancelled{color:#ff7185;background:rgba(255,113,133,.08)}
+.order-summary{margin-top:18px;padding:14px;border-radius:17px;background:linear-gradient(145deg,rgba(3,9,16,.82),rgba(7,15,25,.65));border:1px solid rgba(85,183,255,.12)}
+.summary-title{display:flex;justify-content:space-between;gap:10px;padding:2px 2px 11px;color:#a9c9e5;font-size:11px;font-weight:900;letter-spacing:.8px}
+.summary-title span:last-child{color:#72879b;letter-spacing:0}
+.order-summary .items{margin:0;padding:0;background:transparent;border:0}
+.order-summary .item{align-items:center;padding:12px 3px}
+.item-info{display:grid;gap:4px;min-width:0}
+.item-info strong{color:#f1f8ff;font-size:14px;overflow-wrap:anywhere}
+.item-info small{color:#71879b;font-size:11px}
+.item-total{white-space:nowrap;color:#bfe2ff!important}
+.total-row,.grand-total{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.total-row{padding:12px 3px 5px;color:#8093a6;font-size:12px}
+.total-row strong{color:#c7d9e8}
+.grand-total{margin-top:6px;padding:14px 3px 2px;border-top:1px solid rgba(85,183,255,.14);color:#dbeeff;font-size:12px;font-weight:900;letter-spacing:.6px}
+.grand-total strong{font-size:22px;color:#55b7ff;text-shadow:0 0 18px rgba(85,183,255,.28)}
+.note span{display:block;color:#7fa8ca;font-size:11px;font-weight:900;letter-spacing:.5px;text-transform:uppercase;margin-bottom:5px}
+.note p{margin:0;color:#d4e0eb;line-height:1.55}
+.action-hint{color:#667b8f;font-size:11px;font-weight:700}
+.delete-order{position:relative;min-width:170px;min-height:42px}
+.delete-order:disabled{cursor:wait;transform:none!important}
+@media(max-width:600px){.order{padding:16px}.status{width:100%;justify-content:stretch}.status-label{flex:0 0 auto}.status select{flex:1;min-width:0}.grand-total strong{font-size:19px}.order-actions{flex-direction:column;align-items:stretch}.action-hint{text-align:center}.delete-order{width:100%;min-width:0}}
+</style>
+</head>
+
+<body>
+
+<!-- =========================
+     LOGIN
+========================= -->
+
+<div id="loginView" class="login">
+
+  <form class="login-card" id="loginForm">
+
+    <div class="brand">
+      JECCGURLVAN <span>CAFFE</span>
+    </div>
+
+    <h1>Admin Login</h1>
+
+    <p class="muted">
+      Masuk untuk mengelola pesanan.
+    </p>
+
+    <div class="field">
+      <label>Username</label>
+      <input
+        id="username"
+        autocomplete="username"
+        required
+      >
+    </div>
+
+    <div class="field">
+      <label>Password</label>
+      <input
+        id="password"
+        type="password"
+        autocomplete="current-password"
+        required
+      >
+    </div>
+
+    <button class="btn gold full" type="submit">
+      MASUK ADMIN
+    </button>
+
+    <div id="loginError" class="error"></div>
+
+  </form>
+
+</div>
+
+
+<!-- =========================
+     DASHBOARD
+========================= -->
+
+<div id="dashboard" class="hidden">
+
+  <div class="wrap">
+
+    <div class="top">
+
+      <div>
+        <div class="brand">
+          JECCGURLVAN <span>CAFFE</span>
+        </div>
+
+        <div class="muted">
+          Dashboard Pesanan
+        </div>
+      </div>
+
+      <div style="display:flex;gap:8px">
+
+        <button
+          class="btn dark"
+          onclick="loadAll()"
+        >
+          ↻ Refresh
+        </button>
+
+        <button
+          class="btn danger"
+          onclick="logout()"
+        >
+          Logout
+        </button>
+
+      </div>
+
+    </div>
+
+
+    <div class="stats" id="stats"></div>
+
+
+    <div class="toolbar">
+
+      <select
+        id="filter"
+        onchange="loadOrders()"
+      >
+
+        <option value="ALL">
+          Semua Pesanan
+        </option>
+
+        <option value="PENDING">
+          PENDING
+        </option>
+
+        <option value="CONFIRMED">
+          CONFIRMED
+        </option>
+
+        <option value="PREPARING">
+          PREPARING
+        </option>
+
+        <option value="READY">
+          READY
+        </option>
+
+        <option value="COMPLETED">
+          COMPLETED
+        </option>
+
+        <option value="CANCELLED">
+          CANCELLED
+        </option>
+
+      </select>
+
+      <span
+        id="lastUpdate"
+        class="muted"
+      ></span>
+
+    </div>
+
+
+    <div
+      id="orders"
+      class="orders"
+    >
+      <div class="empty">
+        Memuat pesanan...
+      </div>
+    </div>
+
+  </div>
+
+</div>
+
+
+<div
+  id="toast"
+  class="toast"
+></div>
+
+
+<script>
+
+const TOKEN_KEY = "clg_admin_token";
+
+let token = sessionStorage.getItem(TOKEN_KEY);
+
+
+/* =========================
+   TOAST
+========================= */
+
+function showToast(text){
+
+  const el = document.getElementById("toast");
+
+  el.textContent = text;
+
+  el.style.display = "block";
+
+  clearTimeout(showToast.t);
+
+  showToast.t = setTimeout(
+    () => el.style.display = "none",
+    2500
+  );
+
+}
+
+
+/* =========================
+   AUTH HEADERS
+========================= */
+
+function authHeaders(){
+
+  return {
+    Authorization:"Bearer "+token,
+    "Content-Type":"application/json"
+  };
+
+}
+
+
+/* =========================
+   API HELPER
+========================= */
+
+async function api(url,options={}){
+
+  const r = await fetch(
+    url,
+    {
+      ...options,
+      headers:{
+        ...authHeaders(),
+        ...(options.headers||{})
+      }
+    }
+  );
+
+  const d = await r
+    .json()
+    .catch(()=>({}));
+
+  if(r.status===401){
+
+    logout();
+
+    throw new Error(
+      "Sesi admin berakhir."
+    );
+
+  }
+
+  if(!r.ok || !d.ok){
+
+    throw new Error(
+      d.error || "Request gagal"
+    );
+
+  }
+
+  return d;
+
+}
+
+
+/* =========================
+   LOGOUT
+========================= */
+
+function logout(){
+
+  sessionStorage.removeItem(
+    TOKEN_KEY
+  );
+
+  token = null;
+
+  document
+    .getElementById("dashboard")
+    .classList.add("hidden");
+
+  document
+    .getElementById("loginView")
+    .classList.remove("hidden");
+
+}
+
+
+/* =========================
+   LOGIN
+========================= */
+
+async function login(e){
+
+  e.preventDefault();
+
+  const err =
+    document.getElementById(
+      "loginError"
+    );
+
+  err.textContent = "";
+
+  try{
+
+    const r = await fetch(
+      "/api/admin/login",
+      {
+        method:"POST",
+        headers:{
+          "Content-Type":
+            "application/json"
+        },
+        body:JSON.stringify({
+
+          username:
+            document.getElementById(
+              "username"
+            ).value,
+
+          password:
+            document.getElementById(
+              "password"
+            ).value
+
+        })
+      }
+    );
+
+    const d = await r.json();
+
+    if(!r.ok || !d.ok){
+
+      throw new Error(
+        d.error || "Login gagal"
+      );
+
+    }
+
+    token = d.token;
+
+    sessionStorage.setItem(
+      TOKEN_KEY,
+      token
+    );
+
+    document
+      .getElementById("loginView")
+      .classList.add("hidden");
+
+    document
+      .getElementById("dashboard")
+      .classList.remove("hidden");
+
+    await loadAll();
+
+  }catch(x){
+
+    err.textContent = x.message;
+
+  }
+
+}
+
+
+/* =========================
+   LOAD EVERYTHING
+========================= */
+
+async function loadAll(){
+
+  await Promise.all([
+    loadStats(),
+    loadOrders()
+  ]);
+
+  document
+    .getElementById("lastUpdate")
+    .textContent =
+      "Update: "+
+      new Date()
+        .toLocaleTimeString(
+          "id-ID"
+        );
+
+}
+
+
+/* =========================
+   STATISTICS
+========================= */
+
+async function loadStats(){
+
+  try{
+
+    const d =
+      await api(
+        "/api/admin/stats"
+      );
+
+    const s = d.stats;
+
+    document
+      .getElementById("stats")
+      .innerHTML = [
+
+        ["Total",s.total],
+
+        ["Pending",s.pending],
+
+        ["Confirmed",s.confirmed],
+
+        ["Preparing",s.preparing],
+
+        ["Ready",s.ready],
+
+        ["Completed",s.completed],
+
+        ["Cancelled",s.cancelled]
+
+      ]
+      .map(
+        x => `
+
+          <div class="stat">
+
+            <small>
+              ${x[0]}
+            </small>
+
+            <b>
+              ${x[1]}
+            </b>
+
+          </div>
+
+        `
+      )
+      .join("");
+
+  }catch(e){
+
+    showToast(e.message);
+
+  }
+
+}
+
+
+/* =========================
+   ESCAPE HTML
+========================= */
+
+function esc(v){
+
+  return String(v ?? "")
+    .replace(
+      /[&<>"']/g,
+      c => ({
+        "&":"&amp;",
+        "<":"&lt;",
+        ">":"&gt;",
+        '"':"&quot;",
+        "'":"&#39;"
+      }[c])
+    );
+
+}
+
+
+/* =========================
+   MONEY
+========================= */
+
+function money(v){
+  return "Rp "+
+    Number(v||0).toLocaleString("id-ID",{
+      minimumFractionDigits:0,
+      maximumFractionDigits:0
+    });
+}
+
+
+/* =========================
+   DATE
+========================= */
+
+function date(v){
+
+  return new Date(v)
+    .toLocaleString(
+      "id-ID",
+      {
+        dateStyle:"medium",
+        timeStyle:"short"
+      }
+    );
+
+}
+
+
+/* =========================
+   LOAD ORDERS
+========================= */
+
+async function loadOrders(){
+
+  const box =
+    document.getElementById(
+      "orders"
+    );
+
+  box.innerHTML =
+    '<div class="empty">Memuat pesanan...</div>';
+
+  try{
+
+    const d =
+      await api(
+        "/api/admin/orders?status="+
+        encodeURIComponent(
+          document.getElementById(
+            "filter"
+          ).value
+        )+
+        "&limit=200"
+      );
+
+    if(!d.orders.length){
+
+      box.innerHTML =
+        '<div class="empty">Belum ada pesanan pada filter ini.</div>';
+
+      return;
+
+    }
+
+
+    box.innerHTML =
+      d.orders.map(order => {
+        const items = Array.isArray(order.items) ? order.items : [];
+        const subtotal = items.reduce((sum,i) =>
+          sum + Number(i.price||0) * Number(i.quantity||0), 0);
+        const total = Number(order.total ?? subtotal);
+        const statusClass = String(order.status||"PENDING").toLowerCase();
+
+        return `
+<article class="order" id="order-card-${esc(order.id)}">
+  <div class="order-head">
+    <div class="order-main">
+      <div class="order-id">ORDER #${esc(order.id)}</div>
+      <div class="customer">${esc(order.customer_name || "Pelanggan")}</div>
+      <div class="meta">
+        <span>📱 ${esc(order.customer_phone || "-")}</span>
+        <span>🍽️ ${esc(order.order_type || "-")}${order.table_number ? " · 🪑 Meja "+esc(order.table_number) : ""}</span>\n        <span>💳 ${esc(order.payment_method || "-")}</span>
+        <span>🕒 ${date(order.created_at)}</span>
+      </div>
+    </div>
+    <div class="status">
+      <span class="status-label ${statusClass}">${esc(order.status || "PENDING")}</span>
+      <select aria-label="Status pesanan #${esc(order.id)}"
+        onchange="changeStatus(${JSON.stringify(order.id)},this.value)">
+        ${["PENDING","CONFIRMED","PREPARING","READY","COMPLETED","CANCELLED"]
+          .map(st=>`<option value="${st}" ${st===order.status?"selected":""}>${st}</option>`).join("")}
+      </select>
+    </div>
+  </div>
+
+  <div class="order-summary">
+    <div class="summary-title">
+      <span>🧾 RINGKASAN PESANAN</span>
+      <span>${items.length} item</span>
+    </div>
+    <div class="items">
+      ${items.length ? items.map(i=>`
+        <div class="item">
+          <div class="item-info">
+            <strong>${esc(i.product_name || "Menu")}</strong>
+            <small>${money(i.price)} × ${Number(i.quantity||0)}</small>
+          </div>
+          <strong class="item-total">${money(Number(i.price||0)*Number(i.quantity||0))}</strong>
+        </div>`).join("") :
+        `<div class="item"><span class="muted">Detail item tidak tersedia.</span></div>`}
+    </div>
+    <div class="total-row"><span>Subtotal</span><strong>${money(subtotal)}</strong></div>
+    <div class="grand-total"><span>TOTAL PESANAN</span><strong>${money(total)}</strong></div>
+  </div>
+
+  ${order.note ? `<div class="note"><span>📝 Catatan pelanggan</span><p>${esc(order.note)}</p></div>` : ""}
+
+  <div class="order-actions">
+    <div class="action-hint">Pesanan #${esc(order.id)} · Kelola pesanan</div>
+    <button type="button" class="delete-order"
+      onclick="deleteOrder(${JSON.stringify(order.id)},this)">🗑 HAPUS PESANAN</button>
+  </div>
+</article>`;
+      }).join("");
+
+  }catch(e){
+
+    box.innerHTML =
+      '<div class="empty">'+
+      esc(e.message)+
+      '</div>';
+
+  }
+
+}
+
+
+/* =========================
+   CHANGE STATUS
+========================= */
+
+async function changeStatus(
+  id,
+  status
+){
+
+  try{
+
+    await api(
+      "/api/admin/orders/"+
+      id+
+      "/status",
+      {
+        method:"PATCH",
+        body:JSON.stringify({
+          status
+        })
+      }
+    );
+
+    showToast(
+      "Status order #"+
+      id+
+      " diubah."
+    );
+
+    await loadAll();
+
+  }catch(e){
+
+    showToast(
+      e.message
+    );
+
+    await loadOrders();
+
+  }
+
+}
+
+
+/* =========================
+   DELETE ORDER
+========================= */
+
+async function deleteOrder(id, btn){
+  const confirmed = window.confirm(
+    "Hapus pesanan #"+id+"?\n\nPesanan yang dihapus tidak dapat dikembalikan."
+  );
+  if(!confirmed) return;
+
+  const card = document.getElementById("order-card-"+CSS.escape(String(id)));
+  if(btn){
+    btn.disabled=true;
+    btn.dataset.oldText=btn.innerHTML;
+    btn.innerHTML="⏳ MENGHAPUS...";
+  }
+
+  try{
+    await api("/api/admin/orders/"+encodeURIComponent(id),{method:"DELETE"});
+    if(card){
+      card.style.transition="opacity .25s ease,transform .25s ease";
+      card.style.opacity="0";
+      card.style.transform="translateX(20px)";
+      setTimeout(()=>card.remove(),250);
+    }
+    showToast("✓ Pesanan #"+id+" berhasil dihapus.");
+    await loadStats();
+    if(!document.querySelector("#orders .order")) await loadOrders();
+  }catch(e){
+    if(btn){
+      btn.disabled=false;
+      btn.innerHTML=btn.dataset.oldText||"🗑 HAPUS PESANAN";
+    }
+    showToast("Gagal menghapus pesanan #"+id+": "+e.message);
+  }
+}
+
+
+/* =========================
+   LOGIN EVENT
+========================= */
+
+document
+  .getElementById("loginForm")
+  .addEventListener(
+    "submit",
+    login
+  );
+
+
+/* =========================
+   RESTORE SESSION
+========================= */
+
+if(token){
+
+  document
+    .getElementById("loginView")
+    .classList.add("hidden");
+
+  document
+    .getElementById("dashboard")
+    .classList.remove("hidden");
+
+  loadAll()
+    .catch(()=>{});
+
+}
+
+</script>
+
+</body>
+</html>
